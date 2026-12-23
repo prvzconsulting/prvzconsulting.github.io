@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RestoreVault — User Guide</title>
+<meta name="description" content="Restore deleted Jira issues. User guide and documentation.">
+<style>
+:root{--blue:#0052cc;--navy:#172b4d;--slate:#5e6c84;--line:#dfe1e6;--bg:#f4f5f7;--tint:#deebff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--navy);background:var(--bg)}
+a{color:var(--blue)}
+nav{background:var(--navy);position:sticky;top:0}
+nav div{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+nav a{color:#c1c7d0;text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:#fff}
+nav a[aria-current]{border-bottom:2px solid #4c9aff}
+nav .brand{color:#fff;font-weight:700;margin-right:auto;border:0}
+main{max-width:900px;margin:24px auto;padding:32px 40px;background:#fff;border:1px solid var(--line);border-radius:8px}
+h1{font-size:30px;line-height:1.25;margin:0 0 12px}
+h2{font-size:21px;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:24px 0 6px}
+code{background:var(--bg);border-radius:3px;padding:1px 5px;font-size:.9em}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card strong{display:block;color:var(--blue)}
+.callout{background:var(--tint);border-radius:8px;padding:14px 18px}
+svg{width:100%;height:auto;margin:10px 0}
+.button{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;border-radius:4px;padding:8px 16px}
+footer{max-width:900px;margin:0 auto 32px;padding:0 20px;color:var(--slate);font-size:14px}
+@media (max-width:600px){main{margin:0;padding:22px 18px;border:0;border-radius:0}h1{font-size:25px}footer{margin-top:20px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div><a class="brand" href="index.html">RestoreVault</a><a href="index.html" aria-current="page">Documentation</a><a href="privacy.html">Privacy</a><a href="eula.html">Terms</a><a href="support.html">Support</a><a href="../">PRVZ Labs</a></div></nav>
+<main>
+<h1 id="restorevault--user-guide">RestoreVault — User Guide</h1>
+<p>RestoreVault by PRVZ Labs brings back Jira issues that were deleted. Support: <a href="mailto:support@prvzconsulting.com">support@prvzconsulting.com</a></p>
+<div class="cards"><div class="card"><strong>Automatic backups</strong>Issues are backed up as they are created, changed and commented on.</div><div class="card"><strong>One-click restore</strong>Recreate a deleted issue with its status, comments and small attachments.</div><div class="card"><strong>Deleted projects</strong>Restore issues from a deleted project into another one.</div><div class="card"><strong>Audit and history</strong>See what was deleted, restored and purged.</div><div class="card"><strong>Retention control</strong>Keep deleted issues for 30, 60, 90 or 365 days.</div><div class="card"><strong>Permission-aware</strong>Access follows your Jira permissions.</div></div><h2 id="day-1-sync">Day-1 Sync: back up existing issues</h2>
+<p>A sync of existing issues starts automatically when the app is installed. If some issues are still not backed up, a warning with a <strong>Sync Now</strong> button appears at the top of the page. A Jira administrator can also run a full sync:</p>
+<ol><li>Open <strong>Apps &gt; RestoreVault</strong>.</li><li>Select the <strong>Settings &amp; Sync</strong> tab.</li><li>Select <strong>Sync Existing Issues</strong>.</li><li>Keep the page open until the progress bar finishes.</li></ol>
+<p><strong>An issue can only be fully restored if it was backed up before it was deleted.</strong></p><h2 id="using-the-trash">Using the trash</h2>
+<div class="table"><table><thead><tr><th>Action</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Preview</strong></td><td>Shows the backed-up details, description, attachments and comments, and lets you choose a target project</td></tr><tr><td><strong>Restore</strong></td><td>Creates a new Jira issue from the backup</td></tr><tr><td><strong>History</strong></td><td>Shows the events recorded for that issue</td></tr><tr><td><strong>Purge</strong></td><td>Permanently erase this backup from RestoreVault (requires typing the issue key; Jira Admins &amp; creator only)</td></tr></tbody></table></div>
+<p>New deletions can take a few minutes to appear. Select <strong>Refresh</strong>.</p>
+<p>A restored issue gets a <strong>new issue key</strong>, the label <code>restored</code>, and a comment that records the original key, reporter, dates and anything that could not be restored.</p>
+<h2 id="what-is-and-is-not-restored">What is and is not restored</h2>
+<p><strong>Restored:</strong> summary, description, issue type, priority, labels, assignee, reporter, parent, status (when the workflow allows a direct transition), custom fields that can be set on creation, comments with their original author named in the text, and up to 3 attachments of at most 180 KB each.</p>
+<p><strong>Not restored:</strong></p>
+<ul><li>The original issue key and ID.</li><li>Change history, issue links, watchers, votes and work logs.</li><li>Larger attachments, or more than 3 per issue. Only their names and sizes are kept.</li><li>Images embedded in text. A note marks where they were.</li><li>Fields Jira manages itself, such as Sprint and Rank. They are listed by ID and name.</li><li>Comments the app is not permitted to read, and comments Jira rejects with their original restriction. A comment is never posted with wider visibility than it had.</li></ul>
+<h2 id="permissions">Permissions</h2>
+<div class="table"><table><thead><tr><th>Action</th><th>Jira administrator</th><th>Project administrator</th><th>Other users</th></tr></thead><tbody><tr><td>Open the <strong>Apps &gt; RestoreVault</strong> page</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Open the project page</td><td>Yes</td><td>Yes, their project</td><td>No</td></tr><tr><td>Preview, history, restore</td><td>Yes</td><td>Yes, their project</td><td>No</td></tr><tr><td>Issues that had a security level</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Purge</td><td>Yes</td><td>Only issues they reported</td><td>No</td></tr><tr><td>Retention settings and full sync</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td><strong>Sync Now</strong> for one project</td><td>Yes</td><td>Yes, their project</td><td>No</td></tr></tbody></table></div>
+<p>Project administrators also need the <strong>Browse Projects</strong> permission. Restoring into another project requires <strong>Create Issues</strong> there. Only Jira administrators can move issues with restricted comments.</p>
+<h2 id="deleted-projects">Deleted projects</h2>
+<p>When a project is moved to Jira's trash or deleted, its backed-up issues move to the RestoreVault trash. Choose a <strong>Target Project</strong> in <strong>Preview</strong> to restore them elsewhere. Restoring the project in Jira returns them to the live backups.</p>
+<h2 id="retention">Retention</h2>
+<p>Deleted issues are kept for 30, 60, 90 (default) or 365 days, then erased by a daily job. Audit log and history entries are kept for up to 365 days.</p>
+<h2 id="architecture">Architecture</h2>
+<div class="callout"><strong>100% Runs on Atlassian — Zero External Servers</strong></div>
+<svg viewBox="0 0 760 400" role="img" aria-label="Jira, RestoreVault functions and Forge storage all sit inside Atlassian Cloud. Nothing connects to external servers." font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#172b4d" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5e6c84"/></marker></defs>
+<rect x="5" y="5" width="750" height="300" rx="12" fill="#deebff" stroke="#0052cc"/>
+<text x="380" y="32" font-weight="700" fill="#0052cc">Atlassian Cloud</text>
+<rect x="30" y="60" width="180" height="70" rx="8" fill="#fff" stroke="#0052cc" stroke-width="1.5"/><text x="120" y="91" font-weight="700">Your Jira site</text><text x="120" y="110" font-size="12" fill="#5e6c84">issues and projects</text>
+<rect x="290" y="60" width="200" height="70" rx="8" fill="#fff" stroke="#0052cc" stroke-width="1.5"/><text x="390" y="91" font-weight="700">Forge functions</text><text x="390" y="110" font-size="12" fill="#5e6c84">RestoreVault backend</text>
+<rect x="560" y="60" width="170" height="70" rx="8" fill="#fff" stroke="#0052cc" stroke-width="1.5"/><text x="645" y="91" font-weight="700">Forge storage</text><text x="645" y="110" font-size="12" fill="#5e6c84">backups and audit log</text>
+<rect x="30" y="205" width="180" height="70" rx="8" fill="#fff" stroke="#0052cc" stroke-width="1.5"/><text x="120" y="236" font-weight="700">RestoreVault pages</text><text x="120" y="255" font-size="12" fill="#5e6c84">inside Jira (UI Kit)</text>
+<rect x="290" y="205" width="200" height="70" rx="8" fill="#fff" stroke="#0052cc" stroke-width="1.5"/><text x="390" y="236" font-weight="700">Forge queues</text><text x="390" y="255" font-size="12" fill="#5e6c84">long-running jobs</text>
+<rect x="560" y="205" width="170" height="70" rx="8" fill="#fff" stroke="#0052cc" stroke-width="1.5"/><text x="645" y="236" font-weight="700">Privacy reporting</text><text x="645" y="255" font-size="12" fill="#5e6c84">Atlassian API</text>
+<g stroke="#5e6c84" stroke-width="1.8" fill="none"><path d="M212 95H288" marker-start="url(#a)" marker-end="url(#a)"/><path d="M492 95H558" marker-start="url(#a)" marker-end="url(#a)"/><path d="M212 215L300 132" marker-start="url(#a)" marker-end="url(#a)"/><path d="M390 132V203" marker-start="url(#a)" marker-end="url(#a)"/><path d="M475 132L580 203" marker-end="url(#a)"/></g>
+<path d="M380 307V335" stroke="#de350b" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M370 314l20 20M390 314l-20 20" stroke="#de350b" stroke-width="3"/>
+<rect x="270" y="342" width="220" height="50" rx="8" fill="#fff" stroke="#de350b" stroke-dasharray="5 4"/>
+<text x="380" y="372">External servers: none</text>
+</svg>
+<p>The app declares no external permissions, so it cannot send data outside Atlassian.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table"><table><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody><tr><td>A deleted issue is missing</td><td>Wait a few minutes and refresh. Confirm it was backed up before deletion.</td></tr><tr><td>Status was not restored</td><td>The restore comment lists the transitions Jira offered. Move the issue manually.</td></tr><tr><td>&quot;Security level cannot be applied&quot;</td><td>The target project lacks that security level. Restore into the original project.</td></tr><tr><td>A subtask cannot be restored</td><td>Restore its parent first.</td></tr></tbody></table></div>
+</main>
+<footer>© 2026 prvz consulting inc, operating as PRVZ Labs · <a href="mailto:support@prvzconsulting.com">support@prvzconsulting.com</a></footer>
+</body>
+</html>
